@@ -1,0 +1,285 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "leadflow-new-lead",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "6147095b-43c4-49a3-939c-a9d6bf34314b",
+      "name": "Webhook",
+      "webhookId": "f51f9923-ec5c-4ccc-8d6e-1d49a1507f2f"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "241dd872-ea69-4fba-baa2-1add91e5a47b",
+              "leftValue": "={{ $json.body.lead_status }}",
+              "rightValue": "Hot",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "de0a82dd-82f8-46dd-b3da-ce33dd23f70e",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "de3360ff-94ae-4df1-82d2-5b1f6624697e",
+              "name": "customer_name",
+              "value": "={{ $json.body.name }}",
+              "type": "string"
+            },
+            {
+              "id": "12063c1f-17a6-470c-96fe-4907fecd004c",
+              "name": "email",
+              "value": "={{ $json.body.email }}",
+              "type": "string"
+            },
+            {
+              "id": "dc7ba4f2-7b77-4b82-96a3-7bd8d2dbfbb4",
+              "name": "business",
+              "value": "={{ $json.body.business }}",
+              "type": "string"
+            },
+            {
+              "id": "6270df2a-83cd-433b-8ab0-2020eeefc640",
+              "name": "budget",
+              "value": "={{ $json.body.budget }}",
+              "type": "string"
+            },
+            {
+              "id": "e389ee47-0463-4bcb-a297-a1d85c5e756f",
+              "name": "lead_score",
+              "value": "={{ $json.body.lead_score }}",
+              "type": "string"
+            },
+            {
+              "id": "4c3e1285-2195-44d3-b66e-64043ee80e88",
+              "name": "priority",
+              "value": "HOT",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        -96
+      ],
+      "id": "ba628124-ffee-4d04-b7be-b7868c9322b0",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "sendTo": "goaltonight75@gmail.com",
+        "subject": "🔥 New Hot Lead - LeadFlow AI",
+        "message": "=<h2>🔥 New Hot Lead Received!</h2>  <p>A high-priority customer has submitted an enquiry.</p>  <hr>  <h3>Customer Details</h3> <p><strong>Name:</strong> {{ $json.customer_name }}</p> <p><strong>Email:</strong> {{ $json.email }}</p> <p><strong>Business:</strong> {{ $json.business }}</p> <p><strong>Budget:</strong> ${{ $json.budget }}</p>  <hr>  <h3>Lead Qualification</h3> <p><strong>Lead Score:</strong> {{ $json.lead_score }}/100</p> <p><strong>Priority:</strong> {{ $json.priority }}</p>  <p>Please contact this customer as soon as possible.</p> <hr> <p><em>Automated notification by LeadFlow AI</em></p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        -96
+      ],
+      "id": "582c6445-43c2-4a93-a84a-14fb3786f795",
+      "name": "Send a message",
+      "webhookId": "4fe5906c-fbba-43ab-95f2-ee97de1bb5d7",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "VBUVHH6Syec9pS3Y",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "9570b930-553d-46b5-8a75-08f061c98f38",
+              "leftValue": "=\t{{ $json.body.lead_status }}",
+              "rightValue": "Warm",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        96
+      ],
+      "id": "6f58a8c5-39e9-41ae-911c-2c31010865fb",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "sendTo": "goaltonight75@gmail.com",
+        "subject": "🟡 New Warm Lead - LeadFlow AI",
+        "message": "=<h2>🟡 New Warm Lead Received!</h2>  <p>A potential customer has submitted an enquiry.</p>  <hr>  <h3>Customer Details</h3>  <p><strong>Name:</strong> {{ $json.body.name }}</p> <p><strong>Email:</strong> {{ $json.body.email }}</p> <p><strong>Business:</strong> {{ $json.body.business }}</p> <p><strong>Budget:</strong> ${{ $json.body.budget }}</p>  <hr>  <h3>Lead Qualification</h3>  <p><strong>Lead Score:</strong> {{ $json.body.lead_score }}/100</p> <p><strong>Priority:</strong> WARM</p>  <p>Please review this customer enquiry and follow up when appropriate.</p>  <hr>  <p><em>Automated notification by LeadFlow AI</em></p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        48
+      ],
+      "id": "4ac58319-fdfe-4709-a877-4363d5f9c920",
+      "name": "Send a message1",
+      "webhookId": "75f9d4d4-0fd4-41c5-a516-629dfa1bc75d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "VBUVHH6Syec9pS3Y",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "goaltonight75@gmail.com",
+        "subject": "🔵 New Cold Lead - LeadFlow AI",
+        "message": "=<h2>🔵 New Cold Lead Received!</h2>  <p>A new customer enquiry has been submitted.</p>  <hr>  <h3>Customer Details</h3>  <p><strong>Name:</strong> {{ $json.body.name }}</p> <p><strong>Email:</strong> {{ $json.body.email }}</p> <p><strong>Business:</strong> {{ $json.body.business }}</p> <p><strong>Budget:</strong> ${{ $json.body.budget }}</p>  <hr>  <h3>Lead Qualification</h3>  <p><strong>Lead Score:</strong> {{ $json.body.lead_score }}/100</p> <p><strong>Priority:</strong> COLD</p>  <p>Keep this lead in the database for future marketing opportunities.</p>  <hr>  <p><em>Automated notification by LeadFlow AI</em></p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        192
+      ],
+      "id": "26af825c-3ab7-45a9-846b-c441a7ceccfe",
+      "name": "Send a message2",
+      "webhookId": "25353d7b-74f8-42e3-94da-82b5f303e80f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "VBUVHH6Syec9pS3Y",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c8fde9b3-f02f-494d-9ae8-ec1ad61c523f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a645bcf2b90c9a05da759ded9333b5263bff42d772aff35fa28d4cd44e1217a6"
+  },
+  "nodeGroups": [],
+  "id": "tXlDvI0eQSwXG4ai",
+  "tags": []
+}

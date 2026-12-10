@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lead Details | LeadFlow AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+
+            <a href="index.html" class="logo">
+                LeadFlow<span>AI</span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="dashboard.html" class="nav-button">
+                    Back to Dashboard
+                </a>
+
+                <button type="button" id="logoutButton" class="nav-button">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-heading">
+            <div>
+                <div class="eyebrow">CUSTOMER MANAGEMENT</div>
+                <h1>Lead Details</h1>
+                <p>Review customer information and AI qualification results.</p>
+            </div>
+        </section>
+
+        <div id="leadMessage" class="form-message"></div>
+
+        <section class="lead-details-grid">
+
+            <div class="detail-card">
+
+                <h2>Customer Information</h2>
+
+                <div class="detail-item">
+                    <span>Full Name</span>
+                    <strong id="leadName">Loading...</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Email Address</span>
+                    <strong id="leadEmail">Loading...</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Business Name</span>
+                    <strong id="leadBusiness">Loading...</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Monthly Budget</span>
+                    <strong id="leadBudget">Loading...</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Submission Date</span>
+                    <strong id="leadDate">Loading...</strong>
+                </div>
+
+            </div>
+
+            <div class="detail-card">
+
+                <h2>Lead Qualification</h2>
+
+                <div class="score-display">
+
+                    <div>
+                        <span>Lead Score</span>
+                        <h3 id="leadScore">--/100</h3>
+                    </div>
+
+                    <span id="leadStatus" class="lead-status">
+                        Loading...
+                    </span>
+
+                </div>
+
+                <div class="detail-item">
+                    <span>Buying Intent</span>
+                    <strong id="buyingIntent">Loading...</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Urgency</span>
+                    <strong id="leadUrgency">Loading...</strong>
+                </div>
+
+            </div>
+
+            <!-- LEAD STATUS MANAGEMENT -->
+            <div class="detail-card full-detail-card">
+
+                <h2>Lead Status Management</h2>
+
+                <p class="form-note">
+                    Manually update the qualification status of this customer.
+                </p>
+
+                <div class="form-group">
+                    <label for="leadStatusSelect">Select Lead Status</label>
+
+                    <select id="leadStatusSelect">
+                        <option value="Hot">Hot</option>
+                        <option value="Warm">Warm</option>
+                        <option value="Cold">Cold</option>
+                    </select>
+                </div>
+
+                <button
+                    type="button"
+                    id="updateLeadStatusButton"
+                    class="primary-button"
+                >
+                    Update Lead Status
+                </button>
+
+                <p id="statusUpdateMessage" class="form-message"></p>
+
+            </div>
+
+            <!-- INTERNAL NOTES -->
+            <div class="detail-card full-detail-card">
+
+                <h2>Internal Notes</h2>
+
+                <p class="form-note">
+                    Add private notes about this lead. Only the admin can access these notes.
+                </p>
+
+                <div class="form-group">
+
+                    <label for="internalNotes">Your Notes</label>
+
+                    <textarea
+                        id="internalNotes"
+                        rows="6"
+                        maxlength="5000"
+                        placeholder="Write your internal notes about this customer..."
+                    ></textarea>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="saveInternalNotesButton"
+                    class="primary-button"
+                >
+                    Save Notes
+                </button>
+
+                <p id="internalNotesMessage" class="form-message"></p>
+
+            </div>
+
+            <!-- ACTIVITY HISTORY -->
+            <div class="detail-card full-detail-card">
+
+                <h2>Activity History</h2>
+
+                <p class="form-note">
+                    Track important actions performed on this lead.
+                </p>
+
+                <div id="activityHistory">
+                    <p>Loading activity history...</p>
+                </div>
+
+            </div>
+
+            <!-- CUSTOMER REQUIREMENTS -->
+            <div class="detail-card full-detail-card">
+
+                <h2>Customer Requirements</h2>
+
+                <p id="leadRequirement" class="requirement-text">
+                    Loading...
+                </p>
+
+            </div>
+
+            <!-- AI ANALYSIS -->
+            <div class="detail-card full-detail-card">
+
+                <h2>AI Analysis</h2>
+
+                <div class="analysis-item">
+                    <span>Requirement Summary</span>
+                    <p id="aiSummary">Loading...</p>
+                </div>
+
+                <div class="analysis-item">
+                    <span>Recommended Service</span>
+                    <p id="recommendedService">Loading...</p>
+                </div>
+
+                <div class="analysis-item">
+                    <span>AI Reasoning</span>
+                    <p id="aiReasoning">Loading...</p>
+                </div>
+
+            </div>
+
+            <!-- FOLLOW-UP EMAIL STATUS -->
+            <div class="detail-card full-detail-card">
+
+                <h2>Follow-up Email Status</h2>
+
+                <div class="detail-item">
+                    <span>Email Status</span>
+                    <strong id="followUpStatus">Checking...</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Sent Date & Time</span>
+                    <strong id="followUpSentAt">Not available</strong>
+                </div>
+
+            </div>
+
+            <!-- AI FOLLOW-UP MESSAGE -->
+            <div class="detail-card full-detail-card">
+
+                <h2>AI Follow-up Message</h2>
+
+                <p class="form-note">
+                    Generate a personalized sales follow-up email using Gemini AI.
+                </p>
+
+                <button
+                    type="button"
+                    id="generateFollowUpButton"
+                    class="primary-button"
+                >
+                    Generate Follow-up Message
+                </button>
+
+                <div id="followUpMessage" class="follow-up-message"></div>
+
+                <button
+                    type="button"
+                    id="copyFollowUpButton"
+                    class="primary-button"
+                    style="margin-top: 12px;"
+                    disabled
+                >
+                    Copy Email
+                </button>
+
+                <button
+                    type="button"
+                    id="sendFollowUpButton"
+                    class="primary-button"
+                    style="margin-top: 12px; margin-left: 8px;"
+                    disabled
+                >
+                    Send Email
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 LeadFlow AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/leads.js"></script>
+
+</body>
+</html>

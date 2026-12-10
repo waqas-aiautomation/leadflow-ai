@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | LeadFlow AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">LeadFlow AI</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="form-section">
+
+            <div class="form-container">
+
+                <h1>Admin Login</h1>
+
+                <p>Sign in to access your LeadFlow AI dashboard.</p>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="Enter admin username"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter admin password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="submit-button" id="loginButton">
+                        Login
+                    </button>
+
+                    <p id="loginMessage" class="form-message"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+    </main>
+
+    <script src="js/login.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LeadFlow AI | Smart Business Solutions</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                LeadFlow<span>AI</span>
+            </a>
+
+            <a href="#contact" class="nav-button">
+                Get Started
+            </a>
+        </div>
+    </nav>
+
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    AI-POWERED BUSINESS SOLUTIONS
+                </div>
+
+                <h1>
+                    Turn Your Business Goals
+                    Into <span>Smart Solutions.</span>
+                </h1>
+
+                <p>
+                    Tell us about your business challenges.
+                    Our intelligent system will analyze your
+                    requirements and help identify the right solution.
+                </p>
+
+                <a href="#contact" class="primary-button">
+                    Submit Your Requirements
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <section class="form-section" id="contact">
+
+            <div class="form-container">
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">
+                        LET'S WORK TOGETHER
+                    </div>
+
+                    <h2>Tell Us About Your Business</h2>
+
+                    <p>
+                        Complete the form below so our team
+                        can understand your requirements.
+                    </p>
+
+                </div>
+
+
+                <form id="leadForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="John Smith"
+                                minlength="2"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="email">Business Email</label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="john@company.com"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="business">Business Name</label>
+
+                            <input
+                                type="text"
+                                id="business"
+                                name="business"
+                                placeholder="Your Company"
+                                minlength="2"
+                                maxlength="150"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="budget">
+                                Monthly Budget (USD)
+                            </label>
+
+                            <select id="budget" name="budget" required>
+
+                                <option value="">
+                                    Select your budget
+                                </option>
+
+                                <option value="200">$200 - $499</option>
+
+                                <option value="500">$500 - $999</option>
+
+                                <option value="1000">$1,000 - $1,999</option>
+
+                                <option value="2000">$2,000 or more</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="requirement">
+                            Describe Your Business Requirements
+                        </label>
+
+                        <textarea
+                            id="requirement"
+                            name="requirement"
+                            rows="6"
+                            minlength="10"
+                            maxlength="2000"
+                            placeholder="Tell us about your business, challenges, and what you want to achieve..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <div id="formMessage" class="form-message"></div>
+
+
+                    <button
+                        type="submit"
+                        id="submitButton"
+                        class="primary-button submit-button"
+                    >
+                        Submit My Requirements
+                    </button>
+
+
+                    <p class="form-note">
+                        Your information will be used to evaluate
+                        your business requirements.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <div class="container">
+            <p>© 2026 LeadFlow AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

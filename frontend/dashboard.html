@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LeadFlow AI | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container nav-content">
+
+        <a href="index.html" class="logo">
+            LeadFlow<span>AI</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html" class="nav-button">
+                Customer Website
+            </a>
+
+            <button type="button" id="logoutButton" class="nav-button">
+                Logout
+            </button>
+        </div>
+
+    </div>
+</nav>
+
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-heading">
+            <div>
+                <div class="eyebrow">BUSINESS MANAGEMENT</div>
+                <h1>Lead Dashboard</h1>
+                <p>Monitor, analyze, and manage your business leads.</p>
+            </div>
+
+            <button
+                class="primary-button"
+                onclick="loadDashboard()"
+                id="refreshButton"
+            >
+                Refresh Data
+            </button>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Leads</p>
+                <h2 id="totalLeads">0</h2>
+                <span>All customer enquiries</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Hot Leads</p>
+                <h2 id="hotLeads">0</h2>
+                <span>High-priority opportunities</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Warm Leads</p>
+                <h2 id="warmLeads">0</h2>
+                <span>Potential opportunities</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Cold Leads</p>
+                <h2 id="coldLeads">0</h2>
+                <span>Low-priority opportunities</span>
+            </div>
+
+        </section>
+
+        <section class="leads-section">
+
+            <div class="leads-header">
+                <div>
+                    <h2>Customer Leads</h2>
+                    <p>Review and manage submitted enquiries.</p>
+                </div>
+            </div>
+
+            <div class="leads-toolbar">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search by name, email or business..."
+                >
+
+                <select id="statusFilter">
+                    <option value="All">All Leads</option>
+                    <option value="Hot">Hot Leads</option>
+                    <option value="Warm">Warm Leads</option>
+                    <option value="Cold">Cold Leads</option>
+                </select>
+
+            </div>
+
+            <div id="dashboardMessage" class="form-message"></div>
+
+            <div class="table-wrapper">
+
+                <table class="leads-table">
+
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Business</th>
+                            <th>Budget</th>
+                            <th>Score</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="leadsTableBody">
+                        <tr>
+                            <td colspan="7">Loading leads...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 LeadFlow AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>
