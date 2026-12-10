@@ -21,6 +21,29 @@ The platform analyzes customer inquiries, calculates lead scores, categorizes le
 - **Email Automation:** Uses n8n and Gmail to send automated notifications and follow-up emails.
 - **Admin Authentication:** Protects administrative API endpoints with bearer-token authentication.
 
+## Application Screenshots
+
+### 1. Customer Homepage
+![Customer Homepage](screenshots/homepage.png)
+
+### 2. Lead Submission Form
+![Lead Submission Form](screenshots/lead-form.png)
+
+### 3. Admin Dashboard
+![Admin Dashboard](screenshots/dashboard.png)
+
+### 4. Lead Details
+![Lead Details](screenshots/lead-details.png)
+
+### 5. Activity History
+![Activity History](screenshots/activity-history.png)
+
+### 6. AI Lead Analysis
+![AI Analysis](screenshots/ai-analysis.png)
+
+### 7. AI Follow-up Email
+![Follow-up Email](screenshots/follow-up-email.png)
+
 ## Technology Stack
 
 | Technology | Purpose |
